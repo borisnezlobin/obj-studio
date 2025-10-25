@@ -16,10 +16,9 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
+*:not(pre, code, b, strong) {
   font-family: "IBM Plex Sans", "Rethink Sans", sans-serif;
   font-optical-sizing: auto;
-  font-weight: 300;
   font-style: normal;
 }
 

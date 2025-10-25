@@ -9,13 +9,14 @@ type EdgeMode = {
 
 export type BaseSceneContext = {
     object: Group | null;
+    mode: "base" | "edges";
     geometry: BufferGeometry | null;
     setObject: (o: Group | null) => void;
     setGeometry: (g: BufferGeometry | null) => void;
     update: (o: Group | null, g: BufferGeometry | null) => void;
 };
 
-export type SceneContextType = (BaseSceneContext & EdgeMode) | BaseSceneContext;
+export type SceneContextType = (BaseSceneContext & EdgeMode);
 
 
 export const SceneProvider: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
@@ -36,7 +37,15 @@ export const SceneProvider: React.FC<{ children?: React.ReactNode }> = ({ childr
     }, []);
 
     return (
-        <SceneContext.Provider value={{ object, geometry, setObject, setGeometry, update }}>
+        <SceneContext.Provider value={{
+            object,
+            geometry,
+            setObject,
+            setGeometry,
+            update,
+            mode: "edges",
+            bendRadius: 0.1,
+        }}>
             {children}
         </SceneContext.Provider>
     );

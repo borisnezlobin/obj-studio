@@ -18,6 +18,8 @@ export const SceneContext = createContext<SceneContextType>({
     setObject: noop,
     setGeometry: noop,
     update: noop,
+    mode: "edges",
+    bendRadius: 0.1,
 });
 
 export const useScene = (): SceneContextType => {

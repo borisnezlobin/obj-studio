@@ -1,40 +1,68 @@
 import { useEffect, useRef } from 'react';
+import type { ReactNode } from 'react';
 import * as THREE from 'three';
 
-function CenteredObject({ object }: { object: THREE.Group }) {
-    const ref = useRef<THREE.Group>(null);
+type Props = {
+    object?: THREE.Group;
+    children?: ReactNode;
+    desiredSize?: number;
+};
+
+function CenteredObject({ object, children, desiredSize }: Props) {
+    const outerRef = useRef<THREE.Group>(null);
+    const innerRef = useRef<THREE.Group>(null);
 
     useEffect(() => {
-        if (object && ref.current) {
+        if (object && innerRef.current) {
+            innerRef.current.clear();
             const obj = object.clone(true);
+            innerRef.current.add(obj);
+        }
 
-            let box = new THREE.Box3().setFromObject(obj);
+        // delay measurement slightly to allow react-three-fiber to mount child meshes (0ms?? idk man)
+        const id = setTimeout(() => {
+            const inner = innerRef.current;
+            if (!inner) return;
+
+            // bounding box
+            const box = new THREE.Box3().setFromObject(inner);
             const size = new THREE.Vector3();
             const center = new THREE.Vector3();
-
             box.getSize(size);
             box.getCenter(center);
 
             const maxDim = Math.max(size.x, size.y, size.z);
-            const desiredSize = Math.min(Math.max(4, maxDim / 10), 10);
-            const scale = desiredSize / maxDim;
-            obj.scale.setScalar(scale);
-            console.log("scaling by", scale, "to fit size", desiredSize, "from", maxDim, "original size", size);
+            if (maxDim === 0) {
+                // empty
+                return;
+            }
 
+            const desired =
+                typeof desiredSize === 'number'
+                    ? desiredSize
+                    : Math.min(Math.max(4, maxDim / 10), 10);
 
-            box = new THREE.Box3().setFromObject(obj);
-            obj.position.x -= center.x;
-            obj.position.z -= center.z;
-            obj.position.y -= box.min.y;
+            const scale = desired / maxDim;
+            inner.scale.setScalar(scale);
 
-            console.log("position", obj.position, "size", size, "center", center, "scale", scale);
+            // get box again to make the calcs easier
+            const box2 = new THREE.Box3().setFromObject(inner);
+            box2.getSize(size);
+            box2.getCenter(center);
 
-            ref.current.clear();
-            ref.current.add(obj);
-        }
-    }, [object]);
+            inner.position.x -= center.x;
+            inner.position.z -= center.z;
+            inner.position.y -= box2.min.y; // puts the object above the floor
+        }, 0);
 
-    return <group ref={ref} />;
+        return () => clearTimeout(id);
+    }, [object, children, desiredSize]);
+
+    return (
+        <group ref={outerRef}>
+            <group ref={innerRef}>{children}</group>
+        </group>
+    );
 }
 
 export default CenteredObject;
