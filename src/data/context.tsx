@@ -7,6 +7,7 @@ type SettingValue = number | string;
 type EdgeMode = {
     mode: "edges";
     bendRadius: number;
+    bloomIntensity?: number;
     updateSetting: (key: string, value: SettingValue | ((prev: SettingValue | undefined) => SettingValue)) => void;
 }
 
@@ -62,6 +63,7 @@ export const SceneProvider: React.FC<{ children?: React.ReactNode }> = ({ childr
             setGeometry,
             update,
             mode: "edges",
+            bloomIntensity: Number(settings.bloomIntensity) || 1.0,
             bendRadius: Number(settings.bendRadius) || 0,
             updateSetting: updateSetting,
         }}>

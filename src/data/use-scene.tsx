@@ -20,6 +20,7 @@ export const SceneContext = createContext<SceneContextType>({
     update: noop,
     mode: "edges",
     bendRadius: 0.1,
+    bloomIntensity: 1.0,
     updateSetting: noop,
 });
 

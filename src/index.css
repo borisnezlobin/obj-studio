@@ -24,3 +24,50 @@ h1 {
   font-weight: 600;
 }
 
+/* Custom range slider styles */
+.range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 0.5rem; /* 8px */
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 9999px;
+  outline: none;
+}
+.range-slider:focus {
+  box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.08); /* subtle sky-400 ring */
+}
+.range-slider::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  background: linear-gradient(90deg, rgba(56,189,248,0.9) 0%, rgba(56,189,248,0.5) 50%, rgba(255,255,255,0.06) 50%);
+  border-radius: 9999px;
+}
+.range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #38bdf8; /* sky-400 */
+  border: 2px solid rgba(255,255,255,0.9);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+  margin-top: -5px; /* center on track */
+}
+.range-slider::-moz-range-track {
+  height: 0.5rem;
+  background: rgba(255,255,255,0.06);
+  border-radius: 9999px;
+}
+.range-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #38bdf8;
+  border: 2px solid rgba(255,255,255,0.9);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+}
+
+/* Fallback small accessible focus state */
+.range-slider:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 6px rgba(56,189,248,0.12);
+}
+

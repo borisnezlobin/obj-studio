@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import { CatmullRomCurve3, TubeGeometry, Curve } from 'three'
 import * as THREE from 'three'
+import { useScene } from '../data/use-scene'
 
 type Point = [number, number, number]
 type PointsProp = Point[] | Point[][]
@@ -62,6 +63,7 @@ function Rope(
         bend?: number
     }
 ) {
+    const { bloomIntensity } = useScene();
     // normalize to array of segments: Point[][]
     const segments = useMemo<Point[][]>(() => {
         if (!points) return []
@@ -102,7 +104,7 @@ function Rope(
                 <mesh key={i} geometry={geom}>
                     <meshStandardMaterial
                         emissive={'#59BCF3'}
-                        emissiveIntensity={1}
+                        emissiveIntensity={bloomIntensity}
                         color={'#59BCF3'}
                         toneMapped={true}
                     />
