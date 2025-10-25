@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import { useEffect, useRef } from 'react'
-
+import { EffectComposer, Bloom } from '@react-three/postprocessing'
 import { useMemo } from 'react'
 import { CatmullRomCurve3, TubeGeometry } from 'three'
 
@@ -19,7 +19,12 @@ function Rope({ points, radius = 0.05, tubularSegments = 200 }: { points: [numbe
 
     return (
         <mesh geometry={geom}>
-            <meshStandardMaterial />
+            <meshStandardMaterial
+                emissive={'#59BCF3'}
+                emissiveIntensity={64}
+                color={'#59BCF3'}
+                toneMapped={true}
+            />
         </mesh>
     );
 }
@@ -60,7 +65,13 @@ export default function Viewer({ object }: { object: THREE.Group | null }) {
 
     return (
         <>
-            <Canvas camera={{ position: [0, 2, 5] }}>
+            <Canvas
+                camera={{ position: [0, 2, 5] }}
+                gl={{
+                    toneMapping: THREE.AgXToneMapping,
+                    toneMappingExposure: 0.5,
+                }}
+            >
                 {/* lights */}
                 <ambientLight intensity={0.8} />
                 <directionalLight color={0xff0000} position={[10, 10, 10]} />
@@ -93,6 +104,14 @@ export default function Viewer({ object }: { object: THREE.Group | null }) {
                     ]}
                     radius={0.2}
                 />
+
+                <EffectComposer>
+                    <Bloom
+                    luminanceThreshold={10 / 255} // 10 nits → normalized
+                    luminanceSmoothing={0.1}
+                    intensity={0.5} // bloom.strength
+                    />
+                </EffectComposer>
 
                 <OrbitControls enableDamping dampingFactor={0.05} />
             </Canvas>
