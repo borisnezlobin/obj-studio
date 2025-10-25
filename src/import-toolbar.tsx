@@ -90,7 +90,7 @@ export default function ImportToolbar() {
     };
 
     return (
-        <div className="w-full fixed top-4 left-2.5 z-10 text-white bg-black bg-opacity-50 p-2.5 rounded-md flex justify-center items-center gap-2.5 py-1.5">
+        <div className="w-full fixed top-4 left-2.5 z-10 text-white bg-black/50 backdrop-blur-lg p-2.5 rounded-md flex justify-center items-center gap-2.5 py-1.5">
             <input type="file" accept=".obj" onChange={handleFileChange} />
             <p className='text-sm'>
                 Using <strong className='font-bold text-xs'>EDGES</strong> mode

@@ -4,9 +4,11 @@ import Viewer from "./viewer"
 import Rope from './threed/rope'
 import CenteredObject from "./threed/centered-object";
 import { useEffect, useState } from "react";
+import { SettingsBar } from "./data/settings-bar";
+
 
 function App() {
-    const { object, geometry } = useScene();
+    const { bendRadius, geometry } = useScene();
     const [points, setPoints] = useState<[number, number, number][][]>([[
         [-2, 0, -2],
         [-1, 1, -1],
@@ -55,6 +57,7 @@ function App() {
     return (
         <main>
             <ImportToolbar />
+            <SettingsBar />
             <div style={{ position: 'fixed', top: 10, left: 0, color: 'white', zIndex: -1, backgroundColor: 'rgba(0,0,0,0.5)', borderRadius: '5px', width: "100%", height: "100%" }}>
                 <Viewer
                     // object={object}
@@ -63,7 +66,7 @@ function App() {
                         <Rope
                             points={points}
                             radius={0.005}
-                            bend={0.4}
+                            bend={bendRadius}
                         />
                     </CenteredObject>
                 </Viewer>
