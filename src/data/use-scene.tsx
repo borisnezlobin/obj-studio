@@ -14,7 +14,7 @@ group.add(cubeMesh);
 
 export const SceneContext = createContext<SceneContextType>({
     object: group,
-    geometry: null,
+    geometry: cubeMesh.geometry,
     setObject: noop,
     setGeometry: noop,
     update: noop,

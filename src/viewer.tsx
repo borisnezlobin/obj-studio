@@ -23,7 +23,6 @@ export default function Viewer({ object, children }: { object?: THREE.Group | nu
 
                 <FadingGridFloor />
 
-                {/* Slightly reflective plane under the grid */}
                 <mesh rotation-x={-Math.PI / 2} position={[0, -0.01, 0]}>
                     <planeGeometry args={[20, 20]} />
                     <meshStandardMaterial
@@ -40,9 +39,9 @@ export default function Viewer({ object, children }: { object?: THREE.Group | nu
 
                 <EffectComposer>
                     <Bloom
-                    luminanceThreshold={10 / 255} // 10 nits → normalized
-                    luminanceSmoothing={0.1}
-                    intensity={0.5} // bloom.strength
+                        luminanceThreshold={10 / 255}
+                        luminanceSmoothing={0.1}
+                        intensity={0.5}
                     />
                 </EffectComposer>
 
