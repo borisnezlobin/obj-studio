@@ -48,7 +48,7 @@ export const SettingsBar = () => {
                                 id="bloomIntensity"
                                 type="range"
                                 min="0"
-                                max="64"
+                                max="256"
                                 step="1"
                                 value={ctx.bloomIntensity}
                                 onChange={(e) => {
